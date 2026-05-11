@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Karyawan dengan Tanggungan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <h2 class="mb-4 text-danger">Data Karyawan dengan Tanggungan</h2>
+        
+        <div class="btn-group mb-4 shadow-sm">
+            <a href="/view-karyawan" class="btn btn-danger active">Karyawan</a>
+            <a href="/view-geografis" class="btn btn-outline-danger">Lokasi Kantor</a>
+            <a href="/view-gaji" class="btn btn-outline-danger">Daftar Gaji</a>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover align-middle">
+                    <thead class="table-danger">
+                        <tr>
+                            <!-- <th>ID</th> -->
+                            <th>Nama Lengkap</th>
+                            <th>Status Tanggungan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for e in employees %}
+                        <tr>
+                            <td><span class="fw">{{ e[0] }}</span></td>
+                            <td class="fw-bold"><span class="badge
+                                {% if e[1] == 'Ada' %} bg-success 
+                                {% elif e[1] == 'Tidak Ada' %} bg-danger 
+                                {% else %} bg-danger {% endif %}">
+                                {{e[1] }}
+                                </span></td>
+                            <!-- <td>{{ e[2] if e[2] else 'Unassigned' }}</td> -->
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

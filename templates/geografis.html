@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Analisis Geografis Global</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <h2 class="mb-4 text-success">Analisis: Departemen Geografis Global</h2>
+
+        <div class="btn-group mb-4 shadow-sm">
+            <a href="/view-karyawan" class="btn btn-outline-success">Karyawan</a>
+            <a href="/view-geografis" class="btn btn-success active">Lokasi Kantor</a>
+            <a href="/view-gaji" class="btn btn-outline-success">Daftar Gaji</a>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover align-middle">
+                    <thead class="table-success text-dark">
+                        <tr>
+                            <th>Nama Region</th>
+                            <th>Nama Negara</th>
+                            <th>Jumlah Departemen</th>
+                            <!-- <th>Wilayah</th> -->
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for l in locations %}
+                        <tr>
+                            <td class="fw-bold">{{ l[0] }}</td>
+                            <td>{{ l[1] }}</td>
+                            <td>{{ l[2] }}</td>
+                            <!-- <td><span class="badge bg-info text-dark">{{ l[3] }}</span></td> -->
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

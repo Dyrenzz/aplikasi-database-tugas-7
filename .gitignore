@@ -1,0 +1,10 @@
+# Mengabaikan folder virtual environment
+env/
+venv/
+
+# Mengabaikan cache Python
+__pycache__/
+*.py[cod]
+
+# Mengabaikan file database lokal jika ada
+*.db

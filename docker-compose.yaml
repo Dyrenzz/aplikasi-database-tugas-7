@@ -1,0 +1,13 @@
+services:
+  sql_db_server:
+    build: .  # Ini akan mencari file 'Dockerfile' di folder yang sama
+    container_name: mssql_container_belajar
+    ports:
+      - "1433:1433"
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=!Admin1234
+    volumes:
+      - mssql_data:/var/opt/mssql
+volumes:
+  mssql_data: # Ini adalah tempat data "hidup" di disk laptopmu
